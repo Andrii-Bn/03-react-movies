@@ -1,13 +1,13 @@
 import css from "./SearchBar.module.css";
 import toast, { Toaster } from "react-hot-toast";
 
-interface Props {
+interface SearchBarProps {
   onSubmit: (searchValue: string) => void;
 }
 
-const SearchBar = ({ onSubmit }: Props) => {
+const SearchBar = ({ onSubmit }: SearchBarProps) => {
   const handleSubmit = (formData: FormData) => {
-    const searchValue = formData.get("search") as string;
+    const searchValue = formData.get("query") as string;
     if (!searchValue) {
       toast.error("Please enter your search query");
       return;
@@ -31,7 +31,7 @@ const SearchBar = ({ onSubmit }: Props) => {
           <input
             className={css.input}
             type="text"
-            name="search"
+            name="query"
             autoComplete="off"
             placeholder="Search movies..."
             autoFocus

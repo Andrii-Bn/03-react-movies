@@ -1,13 +1,30 @@
 import css from "./MovieModal.module.css";
 import { createPortal } from "react-dom";
 import type { Movie } from "../../types/movie";
+import { useEffect } from "react";
 
-interface ModalProps {
-  movie: Movie;
+interface MovieModalProps {
+  movie: Movie | null;
   onClose: () => void;
 }
 
-const MovieModal = ({ movie, onClose }: ModalProps) => {
+const MovieModal = ({ movie, onClose }: MovieModalProps) => {
+  useEffect(() => {
+    const handleEsc = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        onClose();
+      }
+    };
+
+    document.addEventListener("keydown", handleEsc);
+    document.body.style.overflow = "hidden";
+
+    return () => {
+      document.removeEventListener("keydown", handleEsc);
+      document.body.style.overflow = "";
+    };
+  }, [onClose]);
+
   if (!movie) return null;
 
   const handleBackdropClick = (event: React.MouseEvent<HTMLDivElement>) => {

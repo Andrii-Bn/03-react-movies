@@ -6,6 +6,7 @@ import MovieModal from "../MovieModal/MovieModal";
 import Loader from "../Loader/Loader";
 import ErrorMessage from "../ErrorMessage/ErrorMessage";
 import type { Movie } from "../../types/movie";
+import { Toaster } from "react-hot-toast";
 
 const App = () => {
   const [movies, setMovies] = useState<Movie[]>([]);
@@ -39,12 +40,13 @@ const App = () => {
       ) : isError ? (
         <ErrorMessage />
       ) : (
-        <MovieGrid movies={movies} onMovieClick={openModal} />
+        <MovieGrid movies={movies} onSelect={openModal} />
       )}
 
       {selectedMovie && (
         <MovieModal movie={selectedMovie} onClose={closeModal} />
       )}
+      <Toaster />
     </>
   );
 };

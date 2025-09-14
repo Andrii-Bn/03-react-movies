@@ -1,19 +1,19 @@
 import css from "./MovieGrid.module.css";
 import type { Movie } from "../../types/movie";
 
-interface Props {
+interface MovieGridProps {
   movies: Movie[];
-  onMovieClick: (movie: Movie) => void;
+  onSelect: (movie: Movie) => void;
 }
 
-const MovieGrid = ({ movies, onMovieClick }: Props) => {
+const MovieGrid = ({ movies, onSelect }: MovieGridProps) => {
   return (
     <ul className={css.grid}>
       {movies.map((movie) => (
         <li key={movie.id}>
           <div
             className={css.card}
-            onClick={() => onMovieClick(movie)}
+            onClick={() => onSelect(movie)}
             style={{ cursor: "pointer" }}
           >
             <img
